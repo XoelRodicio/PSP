@@ -1,34 +1,25 @@
 import threading
 import time
 
-evento_inicio = threading.Event()
-
 def ejecutar_backup():
-    print("¡Backup realizado!")
+    print("\n¡Backup realizado!\n")
 
-def tarea_larga():
-    print("\n[Temporizador]: ¡El tiempo ha terminado! Enviando la señal de inicio.")
-    evento_inicio.set()
-
-def hilo_esperador():
-    print("[Esperador] Esperando la señal del Timer...")
-    evento_inicio.wait()
-    print("[Esperador] ¡Señal recibida! Iniciando el trabajo principal.")
+def trabajo_en_curso():
+    print("[Trabajo] Iniciando trabajo en curso...")
+    for segundo in range(1, 16):
+        time.sleep(1)
+        print(f"[Trabajo] Segundo {segundo}/15")
+    print("[Trabajo] Trabajo finalizado")
 
 if __name__ == "__main__":
-    t = threading.Timer(15.0, tarea_larga)
+    t = threading.Timer(10.0, ejecutar_backup)
     
-    h_esperador = threading.Thread(target=hilo_esperador)
-    
-    h_esperador.start()
-    
-    print(f"[Main] Timer iniciado. La cuenta atrás durará {t.interval} segundos.")
+    print(f"[Main] Sistema iniciado")
+
     t.start()
     
-    time.sleep(1)
-    print("[Main] El programa principal sigue trabajando mientras el Timer espera...")
+    trabajo_en_curso()
 
-    h_esperador.join()
     t.join()
 
-    print("[Main] Programa finalizado.")
+    print("[Main] C'est fini")
