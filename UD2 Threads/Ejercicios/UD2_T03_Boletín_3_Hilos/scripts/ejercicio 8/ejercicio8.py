@@ -19,22 +19,23 @@ def satelite(nombre):
     t = threading.Timer(10.0, reporte, [nombre])
     t.start()
 
-s1 = threading.Thread(target=satelite, args=("Sat-A",))
-s2 = threading.Thread(target=satelite, args=("Sat-B",))
-s3 = threading.Thread(target=satelite, args=("Sat-C",))
+if __name__ == "__main__":
+    s1 = threading.Thread(target=satelite, args=("Sat-A",))
+    s2 = threading.Thread(target=satelite, args=("Sat-B",))
+    s3 = threading.Thread(target=satelite, args=("Sat-C",))
 
-s1.start()
-s2.start()
-s3.start()
+    s1.start()
+    s2.start()
+    s3.start()
 
-time.sleep(1)
-print("[MAIN]: Dando la orden de rastreo...")
-orden.set()
+    time.sleep(1)
+    print("[MAIN]: Dando la orden de rastreo...")
+    orden.set()
 
-print("[MAIN]: Esperando a que pasen 10 seg y lleguen los 3 reportes...")
-try:
-    barrera.wait()
-except:
-    print("Algo fallo")
+    print("[MAIN]: Esperando a que pasen 10 seg y lleguen los 3 reportes...")
+    try:
+        barrera.wait()
+    except:
+        print("Algo fallo")
 
-print("[MAIN]: FASE DE DISPARO INICIADA!")
+    print("[MAIN]: FASE DE DISPARO INICIADA!")
